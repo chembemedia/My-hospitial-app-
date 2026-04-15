@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyHospital Zambia</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- Login View -->
+    <div id="login-view" class="view active">
+        <div class="login-wrapper">
+            <div class="login-brand">
+                <i class="ri-hospital-line"></i>
+                <h1>MyHospital <span>Zambia</span></h1>
+                <p>Bridging the gap between Zambia’s hospitals and the people through digital healthcare.</p>
+            </div>
+            
+            <div class="login-card glass-card">
+                <h2>Welcome Back</h2>
+                <p class="text-muted" data-lang="login-desc">Enter your NRC/Passport or demo credentials to login.</p>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">NRC / Passport / Username</label>
+                        <div class="input-icon">
+                            <i class="ri-user-line"></i>
+                            <input type="text" id="username" placeholder="e.g. patient" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">OTP / Password</label>
+                        <div class="input-icon">
+                            <i class="ri-lock-line"></i>
+                            <input type="password" id="password" placeholder="e.g. 12345" required>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="remember-me">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-link">Request OTP</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">Secure Login</button>
+                </form>
+
+                <div class="demo-hints">
+                    <p><strong>Demo Credentials:</strong></p>
+                    <p>User: <code>patient</code> &nbsp;|&nbsp; Pass: <code>12345</code></p>
+                </div>
+
+                <div class="encryption-notice">
+                    <i class="ri-shield-check-fill"></i>
+                    <span>End-to-End Encrypted. Your health data is secure.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application View -->
+    <div id="main-view" class="view">
+        
+        <!-- Sidebar / Topbar -->
+        <nav class="app-nav">
+            <div class="nav-brand">
+                <i class="ri-hospital-line"></i>
+                <span>MyHospital</span>
+            </div>
+
+            <ul class="nav-links">
+                <li class="nav-item active" data-target="home"><i class="ri-home-5-line"></i> <span>Home</span></li>
+                <li class="nav-item" data-target="appointments"><i class="ri-calendar-line"></i> <span>Appointments</span></li>
+                <li class="nav-item" data-target="records"><i class="ri-folder-open-line"></i> <span>Records</span></li>
+                <li class="nav-item" data-target="medications"><i class="ri-medicine-bottle-line"></i> <span>Meds</span></li>
+                <li class="nav-item" data-target="telemedicine"><i class="ri-vidicon-line"></i> <span>Telehealth</span></li>
+                <li class="nav-item" data-target="chat"><i class="ri-message-3-line"></i> <span>Ask Pharmacist</span></li>
+                <li class="nav-item" data-target="billing"><i class="ri-wallet-3-line"></i> <span>Billing</span></li>
+                <li class="nav-item" data-target="wayfinding"><i class="ri-map-pin-line"></i> <span>Map</span></li>
+            </ul>
+
+            <div class="nav-bottom">
+                <div class="lang-selector">
+                    <select id="language-switch">
+                        <option value="en">English</option>
+                        <option value="ny">Nyanja</option>
+                        <option value="be">Bemba</option>
+                    </select>
+                </div>
+                <div class="nav-item" data-target="profile"><i class="ri-user-settings-line"></i> <span>Profile</span></div>
+                <div class="nav-item" id="logout-btn"><i class="ri-logout-box-r-line"></i> <span>Logout</span></div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="app-content">
+            <header class="mobile-header">
+                <div class="brand">
+                    <i class="ri-hospital-line"></i> MyHospital ZM
+                </div>
+                <button id="mobile-menu-btn"><i class="ri-menu-line"></i></button>
+            </header>
+
+            <div class="content-wrapper">
+                
+                <!-- Home Section -->
+                <section id="home-section" class="page-section active">
+                    <div class="header-banner glass-card">
+                        <div>
+                            <h2 data-lang="welcome">Welcome, Patient!</h2>
+                            <p>Here is your digital health summary.</p>
+                        </div>
+                        <button class="btn btn-secondary" id="start-journey-btn">
+                            <i class="ri-play-circle-line"></i> Simulate Journey
+                        </button>
+                    </div>
+
+                    <div class="grid-cards">
+                        <div class="dashboard-card">
+                            <div class="card-icon"><i class="ri-calendar-event-line"></i></div>
+                            <h3>Next Appointment</h3>
+                            <p>Orthopedics - Nov 20, 2025</p>
+                            <span class="badge badge-success">Confirmed</span>
+                        </div>
+                        <div class="dashboard-card" id="queue-tracker">
+                            <div class="card-icon"><i class="ri-group-line"></i></div>
+                            <h3>Live Queue Tracker</h3>
+                            <p>Current OPD wait time: ~15 mins</p>
+                            <h1 class="queue-number">You are <span>#4</span> in line.</h1>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="card-icon"><i class="ri-heart-pulse-line"></i></div>
+                            <h3>Recent Vitals</h3>
+                            <p>BP: 120/80 mmHg</p>
+                            <p>HR: 72 bpm</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Appointments Section -->
+                <section id="appointments-section" class="page-section">
+                    <div class="section-header">
+                        <h2>Book Appointment</h2>
+                        <p>Schedule your clinic visit or upload referrals.</p>
+                    </div>
+
+                    <div class="booking-layout">
+                        <div class="glass-card">
+                            <h3>OPD Booking</h3>
+                            <form id="booking-form">
+                                <div class="form-group">
+                                    <label>Select Clinic</label>
+                                    <select required>
+                                        <option value="">-- Choose Clinic --</option>
+                                        <option value="cardio">Cardiology</option>
+                                        <option value="ortho">Orthopedics</option>
+                                        <option value="peds">Pediatrics</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Preferred Date</label>
+                                    <input type="date" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Book Now</button>
+                            </form>
+                            <div id="booking-result" class="hidden result-box"></div>
+                        </div>
+
+                        <div class="glass-card">
+                            <h3>Referral Upload</h3>
+                            <p class="text-muted">Upload a referral letter from your local clinic.</p>
+                            <div class="file-upload" id="referral-upload-zone">
+                                <i class="ri-upload-cloud-2-line"></i>
+                                <p>Click or drag file to simulate upload</p>
+                                <span>Supported: PDF, JPG, PNG</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Records & Health Card Section -->
+                <section id="records-section" class="page-section">
+                    <div class="section-header">
+                        <h2>Digital Health Card</h2>
+                        <p>Your medical history, lab results, and diagnostics.</p>
+                    </div>
+
+                    <div class="records-list">
+                        <div class="record-item glass-card">
+                            <i class="ri-flask-line"></i>
+                            <div class="record-details">
+                                <h3>Complete Blood Count (CBC)</h3>
+                                <p>Requested by Dr. Phiri - Oct 10, 2025</p>
+                            </div>
+                            <button class="btn btn-outline download-pdf-btn">
+                                <i class="ri-file-download-line"></i> Download PDF
+                            </button>
+                        </div>
+                        <div class="record-item glass-card">
+                            <i class="ri-lungs-line"></i>
+                            <div class="record-details">
+                                <h3>Chest X-Ray</h3>
+                                <p>Radiology Dept - Sep 05, 2025</p>
+                            </div>
+                            <button class="btn btn-outline download-pdf-btn">
+                                <i class="ri-file-download-line"></i> Download PDF
+                            </button>
+                        </div>
+                        <div class="record-item glass-card">
+                            <i class="ri-article-line"></i>
+                            <div class="record-details">
+                                <h3>Malaria Test (RDT)</h3>
+                                <p>Outpatient - Aug 20, 2025</p>
+                            </div>
+                            <button class="btn btn-outline download-pdf-btn">
+                                <i class="ri-file-download-line"></i> Download PDF
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Medications Section -->
+                <section id="medications-section" class="page-section">
+                    <div class="section-header">
+                        <h2>Medications & Reminders</h2>
+                        <p>Track your active prescriptions.</p>
+                    </div>
+
+                    <div class="grid-cards">
+                        <div class="glass-card med-card">
+                            <div class="med-header">
+                                <h3>Atorvastatin <span class="badge badge-warning">20mg</span></h3>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <p>Take 1 pill every night after dinner.</p>
+                            <div class="med-footer">
+                                <i class="ri-alarm-line"></i> Reminder at 20:00
+                            </div>
+                        </div>
+                        <div class="glass-card med-card">
+                            <div class="med-header">
+                                <h3>Amlodipine <span class="badge badge-warning">5mg</span></h3>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <p>Take 1 pill every morning.</p>
+                            <div class="med-footer">
+                                <i class="ri-alarm-line"></i> Reminder at 08:00
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Telemedicine Section -->
+                <section id="telemedicine-section" class="page-section">
+                    <div class="section-header">
+                        <h2>Telemedicine Consultation</h2>
+                        <p>Speak to a doctor remotely.</p>
+                    </div>
+
+                    <div class="telemed-container glass-card">
+                        <div class="video-placeholder" id="video-wrapper">
+                            <i class="ri-camera-off-line" id="cam-icon"></i>
+                            <video id="user-camera" autoplay playsinline muted class="hidden"></video>
+                            <div class="dr-overlay hidden" id="dr-overlay">
+                                <img src="https://ui-avatars.com/api/?name=Dr+Banda&background=0ca678&color=fff&size=100" alt="Dr Banda">
+                                <p>Dr. Banda (Connected)</p>
+                            </div>
+                        </div>
+                        <div class="telemed-controls">
+                            <button class="btn btn-primary btn-lg" id="start-call-btn">
+                                <i class="ri-phone-camera-line"></i> Connecting to Dr. Banda...
+                            </button>
+                            <button class="btn btn-danger btn-lg hidden" id="end-call-btn">
+                                <i class="ri-phone-line"></i> End Call
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Chat Pharmacist Section -->
+                <section id="chat-section" class="page-section">
+                    <div class="section-header">
+                        <h2>Ask Pharmacist</h2>
+                        <p>24/7 AI & Human Pharmacist Assistance.</p>
+                    </div>
+
+                    <div class="chat-container glass-card">
+                        <div class="chat-messages" id="chat-box">
+                            <div class="message bot">
+                                <img src="https://ui-avatars.com/api/?name=Pharm&background=e6fcf5&color=087f5b" alt="Bot">
+                                <div class="msg-bubble">Hello! I am your MyHospital automated pharmacist. How can I help you today? Try asking about side effects.</div>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" id="chat-input" placeholder="e.g. What are side effects of Atorvastatin?">
+                            <button id="send-msg-btn" class="btn btn-primary"><i class="ri-send-plane-fill"></i></button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Billing Section -->
+                <section id="billing-section" class="page-section">
+                    <div class="section-header">
+                        <h2>Billing & Payments</h2>
+                        <p>Pay your hospital fees securely via Mobile Money.</p>
+                    </div>
+
+                    <div class="billing-container">
+                        <div class="glass-card invoice-card">
+                            <h3>Pending Invoice</h3>
+                            <div class="invoice-details">
+                                <p><span>Invoice ID:</span> INV-2025-998</p>
+                                <p><span>Description:</span> OPD Consultation Fee</p>
+                                <h2>K150.00</h2>
+                            </div>
+                            <hr>
+                            <div class="payment-methods">
+                                <p>Select Payment Method:</p>
+                                <div class="momo-options">
+                                    <label class="momo-radio">
+                                        <input type="radio" name="momo" value="airtel" checked>
+                                        <div class="momo-btn airtel">Airtel Money</div>
+                                    </label>
+                                    <label class="momo-radio">
+                                        <input type="radio" name="momo" value="mtn">
+                                        <div class="momo-btn mtn">MTN MoMo</div>
+                                    </label>
+                                    <label class="momo-radio">
+                                        <input type="radio" name="momo" value="zamtel">
+                                        <div class="momo-btn zamtel">Zamtel Kwacha</div>
+                                    </label>
+                                </div>
+                                <div class="form-group mt-3">
+                                    <input type="text" placeholder="Enter Mobile Number" value="097xxxxxxx">
+                                </div>
+                                <button class="btn btn-primary btn-block" id="pay-now-btn">Pay K150.00</button>
+                            </div>
+                            <div id="payment-receipt" class="hidden result-box success"></div>
+                        </div>
+                        <div class="glass-card">
+                            <h3>Payment History</h3>
+                            <ul class="history-list">
+                                <li>
+                                    <div>
+                                        <strong>Pharmacy - Meds</strong>
+                                        <span>Oct 10, 2025</span>
+                                    </div>
+                                    <span class="amount">K220.00</span>
+                                </li>
+                                <li>
+                                    <div>
+                                        <strong>Lab Test (CBC)</strong>
+                                        <span>Aug 20, 2025</span>
+                                    </div>
+                                    <span class="amount">K80.00</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Wayfinding Section -->
+                <section id="wayfinding-section" class="page-section">
+                    <div class="section-header">
+                        <h2>Hospital Wayfinding</h2>
+                        <p>Interactive Campus Map & Directory.</p>
+                    </div>
+
+                    <div class="map-container glass-card">
+                        <div class="simulated-map">
+                            <div class="map-node node-1 popup" data-title="Main Entrance">📍</div>
+                            <div class="map-node node-2 popup" data-title="OPD Clinic">🏥</div>
+                            <div class="map-node node-3 popup" data-title="Pharmacy">💊</div>
+                            <div class="map-node node-4 popup" data-title="Laboratory">🔬</div>
+                            <div class="map-path line-1"></div>
+                            <div class="map-path line-2"></div>
+                            <div class="map-overlay-text">Hospital Campus Map (Simulation)</div>
+                        </div>
+                    </div>
+
+                    <div class="directory-list">
+                        <div class="glass-card">
+                            <h3><i class="ri-door-open-line"></i> Outpatient Dept (OPD)</h3>
+                            <p>Ground Floor, Block A</p>
+                            <p>Hours: 08:00 - 17:00</p>
+                            <p><i class="ri-phone-line"></i> +260 211 123 456</p>
+                        </div>
+                        <div class="glass-card">
+                            <h3><i class="ri-flask-line"></i> Main Laboratory</h3>
+                            <p>First Floor, Block B</p>
+                            <p>Hours: 24/7</p>
+                            <p><i class="ri-phone-line"></i> +260 211 123 457</p>
+                        </div>
+                        <div class="glass-card">
+                            <h3><i class="ri-capsule-line"></i> Pharmacy</h3>
+                            <p>Ground Floor, Near Entrance</p>
+                            <p>Hours: 24/7</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile Section -->
+                <section id="profile-section" class="page-section">
+                    <div class="section-header">
+                        <h2>Patient Profile</h2>
+                        <p>Manage your account settings.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="profile-header text-center">
+                            <img src="https://ui-avatars.com/api/?name=Demo+Patient&background=0ca678&color=fff&size=100" class="profile-avatar">
+                            <h2>Demo Patient</h2>
+                            <p>NRC: 123456/78/9</p>
+                        </div>
+                        <hr>
+                        <div class="form-group">
+                            <label>Next of Kin</label>
+                            <input type="text" value="Mary Phiri" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Emergency Contact</label>
+                            <input type="text" value="0971234567" disabled>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Footer Text -->
+            <footer class="app-footer">
+                <p>All Rights Reserved – Designed by Chembe Media Agency</p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
